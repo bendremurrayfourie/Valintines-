@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Janie ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- WhatsApp preview -->
+  <meta property="og:title" content="💖 A Valentine Message 💖">
+  <meta property="og:description" content="Janie, will you be my Valentine? ❤️">
+  <meta property="og:type" content="website">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fde2e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      max-width: 340px;
+      width: 100%;
+    }
+    h1 {
+      color: #22c55e;
+    }
+    p {
+      color: #ef4444;
+      font-size: 18px;
+    }
+    button {
+      border: none;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 8px;
+    }
+    .yes-button {
+      background: #ec4899;
+      color: white;
+    }
+    .no-button {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    .share-btn {
+      background: #25D366;
+      color: white;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Be My <span style="color:#22c55e;">Valentine</span></h1>
+    <p><strong>Janie, will you be my Valentine?</strong></p>
+
+    <button class="yes-button" onclick="handleYesClick()">Yes</button>
+    <button class="no-button" onclick="handleNoClick()">No</button>
+
+    <button class="share-btn" onclick="shareWhatsApp()">Share on WhatsApp 💚</button>
+  </div>
+
+  <!-- Background Music -->
+  <!-- IMPORTANT: Place your own MP3 file named sweet_love.mp3 in the same folder -->
+  <audio id="bgMusic" loop>
+    <source src="sweet_love.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let messageIndex = 0;
+    const messages = [
+      "Are you sure? 😢",
+      "Please don't say no 🥺",
+      "I'll be heartbroken 💔",
+      "This hurts 😭",
+      "Last chance 😔"
+    ];
+
+    function handleNoClick() {
+      const noButton = document.querySelector('.no-button');
+      const yesButton = document.querySelector('.yes-button');
+
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+      yesButton.style.fontSize = (currentSize * 1.4) + "px";
+    }
+
+    function handleYesClick() {
+      document.body.innerHTML = `
+        <div style="text-align:center;">
+          <h1 style="color:#ec4899;">Yayyyyyy i love you pookie❤️</h1>
+        </div>
+      `;
+      document.getElementById("bgMusic").play();
+    }
+
+    function shareWhatsApp() {
+      const text = "💘 Janie, I made this just for you 💘\nWill you be my Valentine? ❤️";
+      const url = window.location.href;
+      const wa = `https://wa.me/?text=${encodeURIComponent(text + " " + url)}`;
+      window.open(wa, "_blank");
+    }
+
+    // Enable music after first interaction (mobile-safe)
+    document.addEventListener("click", () => {
+      const music = document.getElementById("bgMusic");
+      if (music.paused) {
+        music.play().catch(() => {});
+      }
+    }, { once: true });
+  </script>
+
+</body>
+</html>
